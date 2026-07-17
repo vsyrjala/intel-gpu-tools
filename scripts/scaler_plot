@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# cdclk 192000 dotclock 384000 min_cdclk_noscale 0 hscale(1.0) 1.014799 min_cdclk(1.0) 194841 hscale(unit) 1.029412 min_cdclk(unit) 197647 hscale(2.0) 1.029598 min_cdclk(2.0) 197682 hscale(1.75) 1.025898 min_cdclk(1.75) 196972
+
+gnuplot -p << EOF
+set terminal pdf
+set xlabel "Dotclock (kHz)"
+set ylabel "CDCLK (kHz)"
+set key bottom
+set datafile separator whitespace
+set style fill solid
+set multiplot
+plot "$1" using 4:2 with lines title "CDCLK", \
+"$1" using 4:6 with lines title "dotclock/2", \
+"$1" using 4:10 with lines title "achieved hscale*dotclock/2", \
+"$1" using 4:14 with lines title "min CDCLK (2 PPC Bspec doubled hscale <0.5 unit fraction)", \
+"$1" using 4:18 with lines title "min CDCLK (2 PPC doubled hscale <0.5 fraction)", \
+"$1" using 4:22 with lines title "min CDCLK (2 PPC doubled hscale <1.0 fraction)"
+EOF
